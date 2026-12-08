@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="新人售前工作记录：数通网络学习笔记、项目实践、标书编写方法与个人复盘。">
+<title>售前手记 · 技术、项目与成长</title>
+<style>
+:root{
+  --bg:#f5f6f7;--paper:#fff;--ink:#34383d;--muted:#858b91;--line:#eceef0;
+  --nav:#66696d;--accent:#45a5d3;--accent-soft:#eaf5fa;--warm:#f5eee9;
+  --shadow:0 3px 14px rgba(35,45,55,.075);--radius:7px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",Arial,sans-serif;font-size:14px;line-height:1.75}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+.topbar{height:58px;background:var(--nav);color:#f4f5f6;position:sticky;top:0;z-index:20;box-shadow:0 1px 5px #0002}
+.top-inner{max-width:1440px;height:100%;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;min-width:185px}
+.avatar-mini{height:38px;width:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f2d7c7,#c4d9e2);color:#59616a;border:2px solid #ffffffa8;font-weight:800;font-size:15px}
+.brand-name{font-size:14px;font-weight:650;letter-spacing:.5px}
+.brand-sub{display:block;font-size:9px;letter-spacing:1.6px;color:#d2d5d7;margin-top:-3px}
+.nav{display:flex;align-items:center;gap:22px;white-space:nowrap;font-size:13px;color:#f1f2f3}
+.nav a{opacity:.9;transition:.18s}
+.nav a:hover,.nav a.active{color:#79c9ee;opacity:1}
+.nav .nav-icon{font-size:15px;margin-right:5px}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.icon-btn{border:0;background:transparent;color:#fff;cursor:pointer;padding:4px;font-size:18px}
+.menu-btn{display:none;border:0;background:transparent;color:#fff;font-size:22px}
+.wave{height:104px;background:linear-gradient(175deg,#dfe1e2 0 24%,#f0f1f2 24% 58%,#fff 58%);position:relative;overflow:hidden}
+.wave:before{content:"";position:absolute;left:-5%;right:-5%;top:-46px;height:115px;background:#cfd2d4;opacity:.8;border-radius:0 0 50% 44%;transform:rotate(-1.5deg)}
+.wave:after{content:"";position:absolute;left:-4%;right:-4%;top:6px;height:75px;background:rgba(255,255,255,.82);border-radius:0 0 48% 52%;transform:rotate(1deg)}
+.layout{max-width:1240px;margin:-6px auto 0;padding:0 24px 50px;display:grid;grid-template-columns:minmax(0,2.25fr) minmax(250px,.75fr);gap:16px;position:relative;z-index:2}
+.feed{min-width:0}
+.post{background:var(--paper);border:1px solid #f0f1f2;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;padding:22px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:24px;align-items:center;transition:transform .18s,box-shadow .18s}
+.post:hover{transform:translateY(-2px);box-shadow:0 7px 22px rgba(35,45,55,.1)}
+.post:nth-child(even){grid-template-columns:minmax(0,1fr) 245px}
+.post:nth-child(even) .cover{order:2}
+.post:nth-child(even) .post-copy{order:1}
+.cover{height:190px;border-radius:5px;background:#f4f6f7;display:grid;place-items:center;overflow:hidden;position:relative}
+.cover.blue{background:linear-gradient(145deg,#edf6fa,#f8fbfc)}
+.cover.sand{background:linear-gradient(145deg,#f5f0eb,#fbf9f6)}
+.cover.gray{background:linear-gradient(145deg,#eff1f2,#fafbfb)}
+.cover.dark{background:linear-gradient(145deg,#303b47,#53616d)}
+.cover svg{width:86%;height:86%;max-height:175px}
+.cover-label{position:absolute;left:12px;bottom:10px;font-size:9px;letter-spacing:1.6px;color:#84929a}
+.post h2{font-size:20px;line-height:1.45;margin:0 0 12px;font-weight:700;color:#45494e}
+.post h2 a:hover{color:#3299c8}
+.meta{display:flex;flex-wrap:wrap;gap:4px 9px;color:#9a9fa4;font-size:11px;line-height:1.8;margin-bottom:12px}
+.meta span{white-space:nowrap}
+.meta .pin{color:#e77b68}
+.excerpt{color:#737a80;font-size:13px;line-height:1.85;margin:0}
+.post-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{font-size:10px;padding:2px 8px;border-radius:3px;background:#f1f4f6;color:#7c878e}
+.readmore{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+.readmore summary{cursor:pointer;color:#399bc7;font-size:12px;list-style:none;display:inline-flex;align-items:center;gap:5px}
+.readmore summary::-webkit-details-marker{display:none}
+.readmore summary:after{content:"＋";font-size:14px}
+.readmore[open] summary:after{content:"－"}
+.article-body{padding:13px 2px 2px;color:#626a70;font-size:13px}
+.article-body h3{font-size:15px;color:#42494e;margin:15px 0 6px}
+.article-body p{margin:7px 0}
+.article-body ul,.article-body ol{padding-left:21px;margin:7px 0}
+.article-body li{margin:4px 0}
+.article-body .note-box{background:#f4f8fa;border-left:3px solid #70b7d6;padding:10px 13px;margin:12px 0;border-radius:0 4px 4px 0}
+.article-body code{background:#f0f2f4;padding:2px 5px;border-radius:3px;font-family:Consolas,monospace;color:#4b6676}
+.sidebar{min-width:0}
+.side-card{background:#fff;border:1px solid #f0f1f2;border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.profile-cover{height:128px;background:linear-gradient(130deg,#a9c6d0,#e5d8c7 55%,#f1e9dd);position:relative;overflow:hidden}
+.profile-cover:before{content:"";position:absolute;width:250px;height:100px;border:1px solid #fff9;border-radius:50%;transform:rotate(-22deg);left:-20px;top:20px;box-shadow:0 0 0 16px #ffffff15,0 0 0 34px #ffffff12}
+.profile-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#4d667033,transparent 75%)}
+.profile-avatar{width:62px;height:62px;border-radius:50%;border:4px solid white;background:linear-gradient(145deg,#f2d7c7,#c4d9e2);display:grid;place-items:center;font-size:22px;font-weight:800;color:#5c6870;margin:-31px 0 0 20px;position:relative;z-index:1}
+.profile-body{padding:0 19px 18px}
+.profile-name{font-size:15px;font-weight:700;margin:3px 0 4px}
+.profile-desc{font-size:12px;color:#82898e;margin:5px 0 18px}
+.profile-stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:12px 0 15px}
+.profile-stats strong{display:block;font-size:19px;font-weight:500;color:#454c52;line-height:1.3}
+.profile-stats span{font-size:11px;color:#9a9fa4}
+.social-row{display:flex;justify-content:center;gap:15px;color:#59636b;font-size:17px}
+.gitee{display:block;background:#61494a;color:#fff;text-align:center;border-radius:4px;padding:5px 10px;font-size:12px;margin:10px 0 13px}
+.side-title{padding:14px 17px 8px;font-weight:700;font-size:14px;color:#50575d}
+.announcement{padding:0 17px 17px;font-size:12px;color:#777f85;line-height:1.9}
+.announcement p{margin:3px 0 9px}
+.side-list{padding:0 17px 15px}
+.side-list a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed #edf0f1;font-size:12px;color:#717a80}
+.side-list a:last-child{border:0}
+.side-list a:hover{color:#369bc7}
+.side-list small{color:#a0a6aa;white-space:nowrap}
+.tag-cloud{padding:0 17px 17px;display:flex;flex-wrap:wrap;gap:7px}
+.tag-cloud a{font-size:11px;color:#6d8794;background:#f1f6f8;padding:3px 8px;border-radius:3px}
+.side-quote{padding:0 17px 17px;color:#7d858a;font-size:12px;line-height:1.9}
+.side-quote strong{display:block;color:#59636a;font-size:13px;margin-bottom:5px}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:28px 0 13px}
+.section-title h2{font-size:17px;margin:0;font-weight:700}
+.section-title span{font-size:11px;color:#9ba1a6}
+.timeline{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.timeline-item{border-left:1px solid #d9e7ed;padding:0 0 17px 17px;position:relative}
+.timeline-item:last-child{padding-bottom:0}
+.timeline-item:before{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:#69b5d5;left:-4px;top:7px}
+.timeline-date{font-size:10px;color:#9da4a9}
+.timeline-item h3{font-size:13px;margin:2px 0;color:#4e565c}
+.timeline-item p{font-size:12px;color:#7f878c;margin:0}
+.journal-panel{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-bottom:16px}
+.journal-panel h2{font-size:17px;margin:0 0 5px}
+.journal-intro{font-size:12px;color:#8b9297;margin:0 0 15px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{margin-bottom:10px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:11px;color:#7d858a;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #e6eaed;border-radius:4px;padding:9px 10px;background:#fcfcfc;outline:none;font-size:12px;color:#4f575d}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7dbbd5;box-shadow:0 0 0 3px #77b9d51c}
+.field textarea{min-height:105px;resize:vertical}
+.primary-btn{border:0;border-radius:4px;background:#4b9fc4;color:white;padding:9px 16px;font-size:12px;cursor:pointer}
+.secondary-btn{border:1px solid #dce2e5;border-radius:4px;background:#fff;color:#6f7980;padding:8px 13px;font-size:11px;cursor:pointer}
+.journal-items{margin-top:16px;display:grid;gap:9px}
+.journal-item{padding:11px 13px;background:#fafbfc;border:1px solid #eef0f2;border-radius:4px}
+.journal-item small{font-size:10px;color:#9ba2a7}
+.journal-item h3{font-size:13px;margin:3px 0;color:#50575d}
+.journal-item p{font-size:12px;color:#788188;margin:0;white-space:pre-wrap}
+.journal-item button{margin-top:7px}
+.empty{font-size:12px;color:#a0a6aa;text-align:center;padding:18px;border:1px dashed #e2e6e8}
+.footer{background:#66696d;color:#e7e9ea;padding:22px 24px;margin-top:10px}
+.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:15px;font-size:11px}
+.footer span{color:#c3c8cb}
+.backtop{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border:0;border-radius:50%;background:#71c2e2;color:#fff;box-shadow:0 3px 12px #0002;cursor:pointer;display:none}
+.backtop.show{display:block}
+.toast{position:fixed;left:50%;bottom:25px;transform:translateX(-50%);background:#333c42;color:#fff;padding:9px 15px;border-radius:4px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.toast.show{opacity:1}
+body.dark{--bg:#20252a;--paper:#2a3036;--ink:#e4e8eb;--line:#3b4248;--muted:#a0aab1;--shadow:0 3px 14px rgba(0,0,0,.2)}
+body.dark .post,body.dark .side-card,body.dark .timeline,body.dark .journal-panel{border-color:#363e44}
+body.dark .post h2,body.dark .profile-name,body.dark .side-title,body.dark .timeline-item h3,body.dark .journal-panel h2,body.dark .journal-item h3{color:#e0e5e8}
+body.dark .excerpt,body.dark .article-body,body.dark .announcement,body.dark .side-list a,body.dark .side-quote,body.dark .timeline-item p,body.dark .journal-intro,body.dark .journal-item p{color:#b0bbc2}
+body.dark .readmore,body.dark .timeline-item{border-color:#465159}
+body.dark .journal-item,body.dark .field input,body.dark .field select,body.dark .field textarea{background:#242a2f;border-color:#414a51;color:#e2e7ea}
+body.dark .tag,body.dark .tag-cloud a{background:#35434a;color:#b4d4e3}
+body.dark .wave{opacity:.3}
+@media(max-width:980px){.nav{gap:12px}.nav a{font-size:12px}.post,.post:nth-child(even){grid-template-columns:190px minmax(0,1fr);gap:17px}.post:nth-child(even) .cover{order:0}.post:nth-child(even) .post-copy{order:0}.cover{height:165px}}
+@media(max-width:760px){.top-inner{padding:0 15px}.brand{min-width:0}.nav{display:none;position:absolute;top:58px;left:0;right:0;background:#606469;padding:13px 18px;flex-wrap:wrap;gap:14px}.nav.open{display:flex}.menu-btn{display:block}.nav-actions{margin-left:auto}.wave{height:80px}.layout{grid-template-columns:1fr;padding:0 14px 35px;margin-top:-3px}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card{margin:0}.profile-card{grid-row:span 2}.post,.post:nth-child(even){grid-template-columns:150px minmax(0,1fr);padding:15px;gap:14px}.cover{height:140px}.post h2{font-size:16px}.excerpt{font-size:12px}.meta{font-size:10px}.section-title{margin-top:22px}}
+@media(max-width:520px){.brand-sub{display:none}.brand-name{font-size:12px}.nav-actions{gap:5px}.post,.post:nth-child(even){grid-template-columns:1fr}.post:nth-child(even) .cover{order:0}.post:nth-child(even) .post-copy{order:0}.cover{height:150px}.sidebar{grid-template-columns:1fr}.profile-card{grid-row:auto}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-inner">
+    <a class="brand" href="#home"><span class="avatar-mini">售</span><span><span class="brand-name">售前手记</span><span class="brand-sub">PRESALES FIELD NOTES</span></span></a>
+    <nav class="nav" id="mainNav">
+      <a class="active" href="#home"><span class="nav-icon">⌂</span>主页</a>
+      <a href="#timeline"><span class="nav-icon">◷</span>时间轴</a>
+      <a href="#more"><span class="nav-icon">▦</span>更多</a>
+      <a href="#categories"><span class="nav-icon">☷</span>分类</a>
+      <a href="#journal"><span class="nav-icon">▤</span>记录</a>
+      <a href="#thoughts"><span class="nav-icon">▢</span>感悟</a>
+      <a href="#projects"><span class="nav-icon">◎</span>项目</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchToggle" title="搜索">⌕</button>
+      <button class="icon-btn" id="themeToggle" title="切换明暗模式">◐</button>
+      <button class="menu-btn" id="menuToggle" aria-label="打开菜单">☰</button>
+    </div>
+  </div>
+</header>
+<div class="wave"></div>
+
+<main class="layout" id="home">
+  <section class="feed">
+    <div id="searchBar" style="display:none;background:#fff;padding:12px 16px;margin-bottom:14px;border-radius:6px;box-shadow:var(--shadow)">
+      <input id="searchInput" type="search" placeholder="搜索文章、知识点、项目关键词……" style="width:100%;border:0;outline:0;font-size:13px;color:#59636b">
+    </div>
+
+    <article class="post searchable" id="network" data-category="数通学习">
+      <div class="cover blue">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="网络拓扑示意">
+          <g stroke="#79aabd" stroke-width="2.4" stroke-linecap="round">
+            <path d="M150 42V77M150 77L72 120M150 77L228 120M72 120V148M228 120V148"/>
+          </g>
+          <g fill="#fff" stroke="#6d9fb4" stroke-width="2">
+            <rect x="116" y="20" width="68" height="42" rx="7"/><rect x="39" y="105" width="66" height="39" rx="7"/><rect x="195" y="105" width="66" height="39" rx="7"/>
+            <rect x="48" y="148" width="48" height="25" rx="5"/><rect x="204" y="148" width="48" height="25" rx="5"/>
+          </g>
+          <g fill="#5e9db9"><circle cx="128" cy="34" r="3"/><circle cx="140" cy="34" r="3"/><circle cx="152" cy="34" r="3"/><circle cx="164" cy="34" r="3"/><circle cx="52" cy="118" r="3"/><circle cx="64" cy="118" r="3"/><circle cx="76" cy="118" r="3"/><circle cx="88" cy="118" r="3"/><circle cx="208" cy="118" r="3"/><circle cx="220" cy="118" r="3"/><circle cx="232" cy="118" r="3"/><circle cx="244" cy="118" r="3"/></g>
+          <g fill="#6d7d85" font-size="10" font-family="Arial"><text x="150" y="56" text-anchor="middle">CORE</text><text x="72" y="136" text-anchor="middle">ACCESS</text><text x="228" y="136" text-anchor="middle">ACCESS</text></g>
+        </svg>
+        <span class="cover-label">NETWORK / BASICS</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#network-vlan">数通学习路线：从 VLAN、MAC 到链路聚合</a></h2>
+        <div class="meta"><span class="pin">📌 置顶</span><span>▦ 发表于 2026-12-08</span><span>◷ 持续更新</span><span>▱ 数通学习</span><span>♡ 学习笔记</span></div>
+        <p class="excerpt">刚接触数通网络时，容易把知识点记成一堆命令。我的学习方式是先弄清楚“它解决什么问题”，再理解配置、验证和典型应用。这里从 VLAN、MAC 地址表、Trunk、LACP、STP 等基础概念开始整理。</p>
+        <div class="post-tags"><span class="tag">VLAN</span><span class="tag">MAC 地址表</span><span class="tag">LACP</span><span class="tag">STP</span></div>
+        <details class="readmore" id="network-vlan"><summary>阅读全文 · 查看学习笔记</summary>
+          <div class="article-body">
+            <h3>01. VLAN：为什么要划分虚拟局域网？</h3>
+            <p>VLAN（虚拟局域网）把终端划分到不同的二层广播域，常用于业务隔离、控制广播范围和简化网络管理。VLAN 不是简单给端口配置一个数字，而是网络逻辑划分的一部分。</p>
+            <ul><li><b>Access：</b>通常连接电脑、打印机、门禁等终端，一个端口属于指定 VLAN。</li><li><b>Trunk：</b>常用于交换机之间或交换机与上联设备之间，按允许列表承载多个 VLAN。</li><li><b>跨 VLAN 通信：</b>通常需要三层网关或路由设备参与。</li></ul>
+            <h3>02. MAC 地址表：交换机如何定位终端？</h3>
+            <p>交换机通过学习数据帧的源 MAC 地址，建立 MAC、VLAN 与出端口之间的对应关系。排查终端接入位置时，可以先获取 MAC，再查询交换机 MAC 地址表，定位 VLAN 和物理端口。</p>
+            <div class="note-box">实践链路：获取终端 MAC → 查询 MAC 地址表 → 定位接入交换机与端口 → 核对端口 VLAN → 对照楼层 / 端口映射表。</div>
+            <h3>03. LACP：多条物理链路如何组成一条逻辑链路？</h3>
+            <p>链路聚合将多条物理链路组合成一个逻辑接口，提升可用带宽并提供链路冗余。LACP 负责协商和维护聚合关系。两端聚合模式、成员端口和关键参数需要匹配。</p>
+            <h3>04. STP：为什么二层网络需要防环？</h3>
+            <p>二层冗余链路如果没有环路控制，可能引发广播风暴和 MAC 地址表震荡。STP 通过逻辑阻塞部分冗余路径构建无环拓扑；RSTP、MSTP 则进一步优化收敛与多实例场景。</p>
+            <h3>我的学习方法</h3>
+            <p>每个知识点固定回答四个问题：它是什么？解决什么问题？常见配置与验证方式是什么？在项目里什么时候会用到？比起背命令，更重要的是能结合拓扑把原理讲清楚。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="post searchable" data-category="项目实践">
+      <div class="cover sand">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="门禁网络迁移示意">
+          <rect x="28" y="26" width="244" height="138" rx="9" fill="#fff" stroke="#d9c8b8" stroke-width="2"/>
+          <rect x="45" y="43" width="78" height="42" rx="5" fill="#f5eee8" stroke="#b79c86"/><rect x="177" y="43" width="78" height="42" rx="5" fill="#edf5f8" stroke="#82aec1"/>
+          <g stroke="#aa9b8e" stroke-width="2"><path d="M84 85V111H150V130M216 85V111H150"/><path d="M150 111V130"/></g>
+          <rect x="111" y="130" width="78" height="25" rx="5" fill="#fff" stroke="#8caebb"/>
+          <g fill="#7f8d92" font-size="11" font-family="Arial"><text x="84" y="68" text-anchor="middle">外网</text><text x="216" y="68" text-anchor="middle">内网</text><text x="150" y="146" text-anchor="middle">门禁终端</text></g>
+          <path d="M133 57H164" stroke="#d19b76" stroke-width="2.5" stroke-linecap="round"/><path d="M158 51L165 57L158 63" stroke="#d19b76" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="150" cy="111" r="5" fill="#75a9bd"/>
+        </svg>
+        <span class="cover-label">PROJECT / PRACTICE</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#access-project">门禁网络迁移：从一个 MAC 地址定位到交换机端口</a></h2>
+        <div class="meta"><span>▦ 发表于 2026-12-08</span><span>▱ 项目实践</span><span>⌁ 赛力斯弱电智能化改造</span></div>
+        <p class="excerpt">魔点门禁终端原先连接外网，需要调整到内网。收到同事提供的 MAC 地址后，需要查映射表定位接入交换机和端口，再结合楼层要求修改 VLAN。重复查询耗时较多，因此进一步做了 Python 图形化小工具。</p>
+        <div class="post-tags"><span class="tag">MAC 定位</span><span class="tag">VLAN 调整</span><span class="tag">Python 自动化</span></div>
+        <details class="readmore" id="access-project"><summary>阅读全文 · 查看任务拆解与工具思路</summary>
+          <div class="article-body">
+            <h3>工作任务是什么？</h3>
+            <p>配合门禁终端由外网迁移至内网。每次收到若干 MAC 地址，需要根据 Excel 映射表找到 MAC 对应的接入交换机和端口，再根据终端所在楼层确定目标 VLAN，最后生成相应交换机配置命令。</p>
+            <h3>原来的处理步骤</h3>
+            <ol><li>接收门禁同事提供的一个或多个 MAC 地址。</li><li>打开 Excel 映射表，逐个查找 MAC 对应的交换机与端口。</li><li>根据楼层信息确认目标 VLAN。</li><li>按设备命令规范整理配置命令，并人工核对。</li></ol>
+            <h3>我做的优化</h3>
+            <p>编写 Python 图形化脚本：导入 Excel 映射表，输入多个 MAC 地址，程序自动匹配对应交换机、端口及相关信息，并输出可供核对的交换机配置命令。</p>
+            <div class="note-box"><b>这项工作的价值：</b>把重复的人工查表和命令整理过程自动化，减少重复操作与遗漏风险。实际执行配置前仍需核对设备、端口、楼层和 VLAN 信息。</div>
+            <h3>复盘</h3>
+            <p>这次实践让我意识到，网络运维中的很多工作并不复杂，但步骤重复、信息分散。先梳理清楚数据来源和判断规则，再用脚本固化流程，可以把时间留给更需要人工判断的工作。</p>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="post searchable" data-category="标书经验">
+      <div class="cover gray">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="标书文档示意">
+          <rect x="86" y="17" width="126" height="156" rx="7" fill="#fff" stroke="#b7c1c7" stroke-width="2"/>
+          <path d="M186 17V45H212" fill="#e9eff2" stroke="#b7c1c7" stroke-width="2"/>
+          <rect x="105" y="54" width="84" height="10" rx="3" fill="#80b4c9"/>
+          <path d="M105 82H191M105 96H191M105 110H178M105 130H191M105 144H165" stroke="#c3ccd1" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="204" cy="143" r="28" fill="#e8f3f7" stroke="#77abc0" stroke-width="2"/>
+          <path d="M191 143L201 153L218 132" stroke="#5a9db8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="cover-label">BID / PLAYBOOK</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#bid-playbook">标书不是参数拼接：我的需求分析与编写方法</a></h2>
+        <div class="meta"><span class="pin">📌 方法总结</span><span>▦ 发表于 2026-12-08</span><span>▱ 标书经验</span></div>
+        <p class="excerpt">制作标书时，我逐渐意识到，真正困难的不是把文字写进去，而是读懂采购需求、判断哪些条款需要重点响应、找到可靠的产品依据，并让技术方案与项目实际交付相匹配。</p>
+        <div class="post-tags"><span class="tag">需求分析</span><span class="tag">技术应答</span><span class="tag">方案编写</span><span class="tag">检查清单</span></div>
+        <details class="readmore" id="bid-playbook"><summary>阅读全文 · 展开六步工作法</summary>
+          <div class="article-body">
+            <h3>01. 先读文件，不急着动笔</h3>
+            <p>先看项目背景、采购范围、资格条件、评分办法、交付要求和时间节点。特别留意带有星号、偏离限制或证明材料要求的条款。</p>
+            <h3>02. 拆解需求，形成清单</h3>
+            <p>把商务条款、技术参数、服务要求逐条拆分，标记条款编号、响应要求、资料来源、待确认事项和责任人。不要在没有确认的情况下直接填“满足”。</p>
+            <h3>03. 找到依据，再组织应答</h3>
+            <p>产品规格书、检测报告、厂商承诺、案例材料和服务体系文件都可能成为依据。核对型号、版本、页码、适用范围，确保材料真实且有效。</p>
+            <h3>04. 围绕客户场景组织方案</h3>
+            <p>方案应说明现状与目标、总体架构、关键设计、实施计划、风险控制、验收方式和运维服务。不能只罗列设备清单。</p>
+            <h3>05. 交叉检查一致性</h3>
+            <p>核对项目名称、设备型号、数量、参数、服务期限、交付范围和前后章节的表述。尤其注意技术应答表与方案正文是否一致。</p>
+            <h3>06. 定稿归档，留下可复用经验</h3>
+            <p>检查格式、签章、附件、文件命名和提交要求。完成后记录易漏项、资料来源和可复用段落，逐步形成自己的资料库。</p>
+            <div class="note-box"><b>我的感悟：</b>标书的核心不是写得多，而是每一条响应都有依据、每一个方案都能解释清楚、每一项承诺都具备落地条件。遇到不确定的参数、资质和服务承诺，先向产品、厂商或项目团队核实。</div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <article class="post searchable" data-category="项目实践">
+      <div class="cover dark">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="交换机链路聚合示意">
+          <g stroke="#8ac8e1" stroke-width="3" stroke-linecap="round"><path d="M150 55L102 112M150 55L198 112M102 112L198 112"/></g>
+          <rect x="110" y="20" width="80" height="42" rx="6" fill="#eaf3f7"/><rect x="58" y="112" width="88" height="45" rx="6" fill="#eaf3f7"/><rect x="154" y="112" width="88" height="45" rx="6" fill="#eaf3f7"/>
+          <g fill="#648b9d"><circle cx="124" cy="34" r="3"/><circle cx="137" cy="34" r="3"/><circle cx="150" cy="34" r="3"/><circle cx="163" cy="34" r="3"/><circle cx="76" cy="128" r="3"/><circle cx="89" cy="128" r="3"/><circle cx="102" cy="128" r="3"/><circle cx="115" cy="128" r="3"/><circle cx="172" cy="128" r="3"/><circle cx="185" cy="128" r="3"/><circle cx="198" cy="128" r="3"/><circle cx="211" cy="128" r="3"/></g>
+          <g fill="#fff" font-size="10" font-family="Arial"><text x="150" y="50" text-anchor="middle">LACP</text><text x="102" y="147" text-anchor="middle" fill="#607783">SW-A</text><text x="198" y="147" text-anchor="middle" fill="#607783">SW-B</text></g>
+          <path d="M111 86H189" stroke="#f3c28d" stroke-width="2" stroke-dasharray="4 4"/>
+        </svg>
+        <span class="cover-label" style="color:#c5d2d9">SWITCH / CONFIG</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#switch-config">交换机配置复盘：管理 VLAN、双 10G 上联与 SSH</a></h2>
+        <div class="meta"><span>▦ 发表于 2026-12-08</span><span>▱ 项目实践</span><span>⌁ 交换机配置</span></div>
+        <p class="excerpt">在项目中参与接入交换机配置，涉及管理地址与管理 VLAN、两条 10G 上联链路采用 LACP 聚合、聚合口 Trunk 放行管理 VLAN，以及配置 SSH 远程登录。记录配置目标和验证思路，避免只记住命令。</p>
+        <div class="post-tags"><span class="tag">LACP</span><span class="tag">Trunk</span><span class="tag">VLAN 3701</span><span class="tag">SSH</span></div>
+        <details class="readmore" id="switch-config"><summary>阅读全文 · 查看配置逻辑与验证要点</summary>
+          <div class="article-body">
+            <h3>本次配置目标</h3>
+            <ul><li>管理 IP：<code>10.43.127.45</code>；管理 VLAN：<code>3701</code>。</li><li>两条上联 10G 端口组成链路聚合，采用 LACP 模式。</li><li>聚合口配置为 Trunk，放行 VLAN 3701，并按要求取消 VLAN 1 透传。</li><li>配置 SSH 远程登录，并验证能够正常远程访问。</li></ul>
+            <h3>配置时需要理解的关系</h3>
+            <p>管理 IP 所在 VLAN 必须与管理网络规划一致；管理 VLAN 需要在相关链路上正确放行；链路聚合两端配置应匹配，成员端口状态正常后，聚合接口才能按预期工作。SSH 则属于设备管理面访问能力，需要配合认证与访问控制。</p>
+            <h3>验证不能只看命令是否执行成功</h3>
+            <ol><li>检查管理 VLAN、管理 IP、掩码和网关配置。</li><li>检查聚合组状态、成员端口状态及两端配置一致性。</li><li>检查 Trunk 允许通过的 VLAN 列表。</li><li>从授权管理终端测试 SSH 连通性、登录认证和权限。</li><li>确认配置保存，并记录变更内容。</li></ol>
+            <div class="note-box">安全提醒：公开笔记不记录真实密码、密钥或敏感管理凭据。具体命令应以设备厂商、型号和软件版本为准。</div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <div class="section-title" id="projects"><h2>项目与标书记录</h2><span>PROJECT ARCHIVE</span></div>
+    <article class="post searchable" data-category="项目实践">
+      <div class="cover sand">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="项目档案示意">
+          <rect x="50" y="34" width="200" height="125" rx="7" fill="#fff" stroke="#d5c7ba" stroke-width="2"/>
+          <rect x="68" y="52" width="46" height="34" rx="4" fill="#f2e7dd"/><rect x="127" y="52" width="46" height="34" rx="4" fill="#e8f1f4"/><rect x="186" y="52" width="46" height="34" rx="4" fill="#f2e7dd"/>
+          <path d="M91 86V106H150V86M150 106H209V86" stroke="#9eb5bf" stroke-width="2"/>
+          <path d="M76 125H224M76 138H187" stroke="#c9d0d3" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="cover-label">PROJECT ARCHIVE</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#project-list">从项目现场到售前支撑：阶段性工作档案</a></h2>
+        <div class="meta"><span>▦ 工作档案</span><span>▱ 项目实践</span><span>⌁ 持续补充</span></div>
+        <p class="excerpt">把参与过的项目按场景归档：机房改造、网络割接、门禁网络迁移、交换机升级与配置，以及银行、制造、地产等行业的项目支持。每个项目都留下任务背景、关键动作和待补充的经验。</p>
+        <div class="post-tags"><span class="tag">赛力斯</span><span class="tag">银行</span><span class="tag">制造</span><span class="tag">网络实施</span></div>
+        <details class="readmore" id="project-list"><summary>阅读全文 · 展开项目清单</summary>
+          <div class="article-body">
+            <h3>驻场项目</h3>
+            <p><b>赛力斯弱电智能化改造：</b>参与机房改造、电缆到货验收与现场配合，参与网络割接；参与门禁终端网络迁移、交换机版本升级及交换机配置。</p>
+            <h3>支持项目</h3>
+            <ul><li><b>长安福特：</b>接入交换机配置。</li><li><b>重庆银行：</b>视频终端安装。</li><li><b>东亚银行：</b>防火墙替换。</li><li><b>重庆海关：</b>设备加电测试。</li><li><b>华润置地：</b>网络调试。</li></ul>
+            <h3>参与支撑的标书 / 方案主题</h3>
+            <ul><li>重庆银行负载均衡设备 2026—2027 年驻场及维保服务。</li><li>重庆三峡银行集中式存储第三方维护。</li><li>重庆银行老旧网络设备替换 2026 年采购。</li><li>重庆银行国产数据库扩容。</li><li>重庆芯联微 SAP 测试服务器及应用服务器节点。</li><li>2026 年电信网络改造布置项目。</li><li>重庆电信互联网威胁识别系统建设项目。</li></ul>
+            <h3>其他售前工作</h3>
+            <p>整理重庆芯联微电子生产系统高可用需求调研会、中国国际航空重庆分公司前期需求调研会议纪要；完成 Cisco Black Belt 路由售前 Stage 2 学习认证，并参与厂商赋能培训。</p>
+            <div class="note-box">以上记录用于整理参与经历。具体项目职责、成果数据和完成状态，后续应根据实际承担情况补充，不将参与支持写成独立负责。</div>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <div class="section-title" id="thoughts"><h2>一些工作感悟</h2><span>THOUGHTS & REVIEW</span></div>
+    <article class="post searchable" data-category="工作感悟">
+      <div class="cover blue">
+        <svg viewBox="0 0 300 190" fill="none" aria-label="思考与复盘示意">
+          <circle cx="150" cy="92" r="57" fill="#fff" stroke="#9dc3d2" stroke-width="2"/>
+          <path d="M119 91L140 112L184 68" stroke="#5b9fbd" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M150 21V8M150 176V163M79 92H65M235 92H221M99 41L89 31M211 153L201 143M201 41L211 31M89 153L99 143" stroke="#a5bdc6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="cover-label">REVIEW / NOTES</span>
+      </div>
+      <div class="post-copy">
+        <h2><a href="#reflection">新人售前的几个提醒：先弄懂，再表达，最后复盘</a></h2>
+        <div class="meta"><span>▦ 随手记</span><span>▱ 工作感悟</span><span>⌁ 成长记录</span></div>
+        <p class="excerpt">售前不是把技术资料搬进 PPT 或标书。真正需要练习的是理解客户的业务目标、识别技术约束、找到可靠依据，并把方案讲到客户听得懂、项目团队做得到。</p>
+        <div class="post-tags"><span class="tag">客户需求</span><span class="tag">技术表达</span><span class="tag">持续复盘</span></div>
+        <details class="readmore" id="reflection"><summary>阅读全文 · 展开个人复盘</summary>
+          <div class="article-body">
+            <h3>技术学习要从问题出发</h3>
+            <p>学习 VLAN，不只记住 Access 和 Trunk 命令，还要知道为什么要划分广播域、不同 VLAN 如何通信、链路上如何承载多个 VLAN。学习 LACP，也要理解链路冗余和聚合协商，而不是只背配置步骤。</p>
+            <h3>标书工作要有证据意识</h3>
+            <p>每一个技术应答都要找到来源。不能确认的参数先核实，不能兑现的服务承诺不要写。内容准确比措辞漂亮更重要。</p>
+            <h3>现场经验要反哺方案</h3>
+            <p>方案里的设备连接、实施步骤、割接窗口、回退措施和验收标准，都应该考虑真实现场条件。参加项目实施，是理解方案可行性的重要机会。</p>
+            <h3>每次工作结束后问自己三个问题</h3>
+            <ol><li>这次工作真正解决了什么问题？</li><li>哪些步骤可以标准化或复用？</li><li>如果下次再做，我会提前准备什么？</li></ol>
+          </div>
+        </details>
+      </div>
+    </article>
+
+    <div class="section-title" id="timeline"><h2>成长时间轴</h2><span>MY TIMELINE</span></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-date">项目实践 · 驻场阶段</div><h3>赛力斯弱电智能化改造</h3><p>参与机房改造配合、网络割接、门禁网络迁移、交换机升级和配置。</p></div>
+      <div class="timeline-item"><div class="timeline-date">售前支撑 · 多项目</div><h3>参与银行、制造、电信等行业项目</h3><p>接触设备配置、视频终端、防火墙替换、加电测试、网络调试及标书支撑。</p></div>
+      <div class="timeline-item"><div class="timeline-date">学习积累 · 持续进行</div><h3>数通知识与厂商赋能学习</h3><p>围绕交换、路由、网络冗余和设备运维学习，完成 Cisco Black Belt 路由售前 Stage 2。</p></div>
+    </div>
+
+    <div class="section-title" id="journal"><h2>我的工作日志</h2><span>PERSONAL JOURNAL</span></div>
+    <section class="journal-panel">
+      <h2>写下一条新的记录</h2>
+      <p class="journal-intro">记录一次学习、一次项目实践，或者一份标书带来的新理解。内容保存在当前浏览器本地，可随时导出备份。</p>
+      <form id="entryForm">
+        <div class="form-grid">
+          <div class="field"><label for="entryTitle">标题</label><input id="entryTitle" required placeholder="例如：今天梳理了 OSPF 的邻居建立过程"></div>
+          <div class="field"><label for="entryType">分类</label><select id="entryType"><option>数通学习</option><option>标书经验</option><option>项目实践</option><option>工作感悟</option></select></div>
+          <div class="field"><label for="entryDate">日期</label><input id="entryDate" type="date"></div>
+          <div class="field"><label for="entryKeyword">关键词（选填）</label><input id="entryKeyword" placeholder="例如：OSPF、参数应答、项目复盘"></div>
+          <div class="field full"><label for="entryContent">记录内容</label><textarea id="entryContent" required placeholder="今天做了什么？我理解了什么？遇到了什么问题？下次可以如何改进？"></textarea></div>
+        </div>
+        <button class="primary-btn" type="submit">＋ 保存这条记录</button>
+        <button class="secondary-btn" type="button" id="exportBtn">导出工作日志</button>
+      </form>
+      <div class="journal-items" id="journalItems">
+        <div class="journal-item"><small>示例 · 数通学习</small><h3>从 MAC 地址定位到交换机端口</h3><p>终端 MAC 地址是定位接入位置的线索。结合 MAC 地址表、VLAN 信息和端口映射表，才能把终端、交换机和物理端口关联起来。</p></div>
+        <div class="journal-item"><small>示例 · 标书经验</small><h3>写技术应答前，先建立需求清单</h3><p>先逐条拆解技术参数，标记证明材料和待确认项，再组织应答，可以减少漏项和前后不一致。</p></div>
+      </div>
+    </section>
+  </section>
+
+  <aside class="sidebar" id="more">
+    <section class="side-card profile-card">
+      <div class="profile-cover"></div>
+      <div class="profile-avatar">售</div>
+      <div class="profile-body">
+        <div class="profile-name">唐近</div>
+        <p class="profile-desc">记录技术学习、项目实践与售前成长。把每一次经历，变成下一次更好的准备。</p>
+        <div class="profile-stats"><div><strong>08</strong><span>工作主题</span></div><div><strong>07</strong><span>标书项目</span></div><div><strong>05</strong><span>技术专题</span></div></div>
+        <a class="gitee" href="#journal">✚ 记录新的工作收获</a>
+        <div class="social-row"><span title="技术">⌘</span><span title="网络">◉</span><span title="学习">▣</span><span title="记录">✎</span></div>
+      </div>
+    </section>
+
+    <section class="side-card" id="categories">
+      <div class="side-title">📣 公告</div>
+      <div class="announcement">
+        <p>这里是个人工作知识库，主要记录数通网络学习笔记、标书编写经验、项目实践和阶段性复盘。</p>
+        <p>内容会持续更新。涉及设备命令时，以实际设备型号、软件版本和项目变更要求为准。</p>
+        <p>公开分享时注意隐藏真实密码、密钥及敏感网络信息。</p>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-title">▤ 文章分类</div>
+      <div class="side-list">
+        <a href="#network">数通网络学习 <small>基础知识</small></a>
+        <a href="#access-project">项目实践 <small>现场经验</small></a>
+        <a href="#bid-playbook">标书经验 <small>方法总结</small></a>
+        <a href="#thoughts">工作感悟 <small>个人复盘</small></a>
+        <a href="#journal">工作日志 <small>持续更新</small></a>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-title">⌁ 热门标签</div>
+      <div class="tag-cloud">
+        <a href="#network-vlan">VLAN</a><a href="#network-vlan">LACP</a><a href="#network-vlan">STP</a>
+        <a href="#access-project">MAC 地址</a><a href="#access-project">Python</a><a href="#switch-config">交换机</a>
+        <a href="#bid-playbook">标书编写</a><a href="#bid-playbook">技术应答</a><a href="#projects">项目实践</a>
+        <a href="#thoughts">复盘</a><a href="#network-vlan">Trunk</a><a href="#switch-config">SSH</a>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-title">✎ 最近更新</div>
+      <div class="side-list">
+        <a href="#network-vlan">数通学习路线 <small>学习</small></a>
+        <a href="#access-project">门禁网络迁移实践 <small>项目</small></a>
+        <a href="#bid-playbook">标书六步工作法 <small>方法</small></a>
+        <a href="#switch-config">交换机配置复盘 <small>项目</small></a>
+        <a href="#reflection">新人售前工作感悟 <small>随笔</small></a>
+      </div>
+    </section>
+
+    <section class="side-card">
+      <div class="side-title">☁ 写给自己的话</div>
+      <div class="side-quote"><strong>“先把一件事弄明白，再把它讲明白。”</strong>技术能力来自持续学习，售前能力来自理解需求、组织方案和沟通表达。不要只追求做完任务，也要留下可以复用的经验。</div>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer"><div class="footer-inner"><span>售前手记 · PRESALES FIELD NOTES</span><span>技术学习 / 项目实践 / 标书经验 / 持续成长</span></div></footer>
+<button class="backtop" id="backTop" title="回到顶部">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const toast = msg => {const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)};
+$('#searchToggle').addEventListener('click',()=>{const b=$('#searchBar');b.style.display=b.style.display==='none'?'block':'none';if(b.style.display==='block')$('#searchInput').focus()});
+$('#searchInput').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();$$('.searchable').forEach(p=>{p.style.display=!q||p.innerText.toLowerCase().includes(q)?'grid':'none'})});
+$('#themeToggle').addEventListener('click',()=>document.body.classList.toggle('dark'));
+$('#menuToggle').addEventListener('click',()=>$('#mainNav').classList.toggle('open'));
+$$('#mainNav a').forEach(a=>a.addEventListener('click',()=>$('#mainNav').classList.remove('open')));
+const STORE='presales_field_notes_entries_v2';
+function readEntries(){try{return JSON.parse(localStorage.getItem(STORE)||'[]')}catch(e){return []}}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderEntries(){
+  const list=$('#journalItems'),items=readEntries();
+  const samples=list.querySelectorAll('.journal-item.sample');
+  if(!items.length){return}
+  list.innerHTML=items.slice().reverse().map(e=>`<article class="journal-item"><small>${safe(e.date)} · ${safe(e.type)}${e.keyword?' · '+safe(e.keyword):''}</small><h3>${safe(e.title)}</h3><p>${safe(e.content)}</p><button class="secondary-btn" onclick="removeEntry('${e.id}')">删除</button></article>`).join('');
+}
+function removeEntry(id){if(!confirm('确定删除这条工作记录吗？'))return;localStorage.setItem(STORE,JSON.stringify(readEntries().filter(e=>e.id!==id)));renderEntries();toast('已删除')}
+$('#entryDate').value=new Date().toISOString().slice(0,10);
+$('#entryForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const item={id:Date.now().toString(),title:$('#entryTitle').value.trim(),type:$('#entryType').value,date:$('#entryDate').value||new Date().toISOString().slice(0,10),keyword:$('#entryKeyword').value.trim(),content:$('#entryContent').value.trim()};
+  if(!item.title||!item.content)return;
+  const all=readEntries();all.push(item);localStorage.setItem(STORE,JSON.stringify(all));
+  e.target.reset();$('#entryDate').value=new Date().toISOString().slice(0,10);renderEntries();toast('记录已保存到当前浏览器');
+});
+$('#exportBtn').addEventListener('click',exportEntries);
+function exportEntries(){
+  const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),entries:readEntries()},null,2)],{type:'application/json;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='售前手记-工作日志备份.json';a.click();URL.revokeObjectURL(url);toast('工作日志备份已导出');
+}
+$('#backTop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+window.addEventListener('scroll',()=>$('#backTop').classList.toggle('show',window.scrollY>400));
+renderEntries();
+</script>
+</body>
+</html>
